@@ -44,7 +44,7 @@
     <!-- CONTENU -->
     <article class="project-article container">
 
-      <!-- En bref -->
+      <!-- CONTEXTE -->
       <section class="project-block reveal">
         <div class="prose">
           <h2>Contexte</h2>
@@ -97,40 +97,58 @@
           <p>
             Côté front, j'en ai profité pour essayer quelque chose de nouveau en utilisant React avec TypeScript.
           </p>
+
+          <h3>Git Workflow</h3>
+          <p>
+            Le workflow est la façon dont fonctionne le développement du projet sur Gitlab. Afin de continuer à le faire grandir, il est constitué de deux branches protégées.
+            Ce sont <strong>main</strong> et <strong>develop</strong>. 
+          </p>
+          <p>
+            Ce fonctionnement avec deux branches est justifiable en plusieurs points.
+
+            Le premier est d'un point de vue organisationnel. En effet, les features et fix branches sont tirées et poussées sur develop. C'est donc ici que le code est corrigé et amelioré.
+            Lorsqu'on a fini d'implémenter de nouvelles choses et que ce code est fonctionnel, il est envoyé sur main. De cette manière, on s'assure que tout ce qui est sur main est fonctionnel à n'importe quel moment.
+
+            Le deuxième est que ce découpage permet d'être plus efficace sur notre <strong>pipeline CI/CD</strong>.
+          </p>
+
           <h3>CI/CD</h3>
           <p>
             Le repo contient une pipeline CI/CD ce qui me permet d'assurer un bon déroulement du développement et du déploiement.
-            Elle comporte 4 grandes étapes:
+            Notre pipeline ne lance pas les mêmes stages en fonction de la branche sur laquelle ça se lance.
           </p>
-          <ol>
-            <li>
-                Validate: vérification du <strong>format de code</strong> (lint)
-            </li>
-            <li>
-                Build: vérification de la compilation/conteneurisation du code, lancement de Nginx et Postgres
-            </li>
-            <li>
-                Scan: vérification de la <strong>sécurité</strong> du code et des dépendances (GitLeaks, Trivy)
-            </li>
-            <li>
-                Test: vérification du <strong>bon fonctionnement</strong> du code (tests unitaires)
-            </li>
-          </ol>
-
           <p>
             La prochaine étape serait de faire des étapes de CD (continuous deployment). Cela permettrait de déployer directement l'application avec les nouvelles features une fois
             les étapes préalables validées et une action manuelle lançant cette CD.
           </p>
+        </div>
+
+          <figure class="media-figure is-small" style="max-width: 500px; margin-bottom: 2.5rem;">
+            <img src="../assets/img/kultero/ci-cd_develop.png" loading="lazy" />
+            <figcaption>Étapes de la CI sur la branche develop
+            </figcaption>
+          </figure>
+
+          <figure class="media-figure is-small" style="max-width: 900px;">
+            <img src="../assets/img/kultero/ci-cd_main.png" loading="lazy" />
+            <figcaption>Étapes de la CI sur la branche main</figcaption>
+          </figure>
+
+        <div class="prose">
+
+          <p>
+            Les différences sont les étapes de sécurité, de tests end-to-end et de compilation du code (compile / build).
+            Ceci est justifié par le nombre de push sur develop donc si on peut l'alléger le plus possible des choses qui ne sont pas utiles, on gagne beaucoup de temps.
+            Ces étapes sont tout de même très importantes et sont obligatoires sur du code qui va être envoyé en production ; ce qui explique leur présence dans la pipeline sur main.
+          </p>
+
           <p>
             Les tests e2e sont pour l'instant vérifiés manuellement ; les automatiser dans la pipeline serait un réel gain de temps.
             C'est également un prérequis pour des étapes de "continuous deployment".
           </p>
         </div>
 
-        <figure class="media-figure is-small" style="max-width: 500px;">
-          <img src="../assets/img/kultero/ci-cd.png" loading="lazy" />
-          <figcaption>Étapes de la CI</figcaption>
-        </figure>
+        
 
 
           <h3>Observabilité</h3>
@@ -146,7 +164,7 @@
 
         <figure class="media-figure is-small" style="max-width: 500px;">
           <img src="../assets/img/kultero/observability.png" loading="lazy" />
-          <figcaption>Dashboard montrant les infos sur les differents services</figcaption>
+          <figcaption>Dashboard montrant les infos sur les différents services</figcaption>
         </figure>
 
         <div class="prose">
