@@ -49,8 +49,8 @@
           <h2>Contexte</h2>
           <p>
             Le fonctionnement des IAs était très sombre pour moi et c'est donc comme 
-            ça que j'ai voulu créer un réseau de neuronnes de zéro. Après quelques recherches 
-            sur internet j'ai vu que pour un débutant, il était recommander de le faire sur une 
+            ça que j'ai voulu créer un réseau de neurones de zéro. Après quelques recherches 
+            sur internet j'ai vu que pour un débutant, il était recommandé de le faire sur une 
             tâche assez simple. C'est alors que j'ai pensé à ce jeu.
           </p>
 
@@ -74,49 +74,49 @@
         <div class="prose">
           <h2>Fonctionnement de l'IA</h2>
           <p>
-            Nous arrivons donc a la partie importante du projet. Notre IA repose sur 
+            Nous arrivons donc à la partie importante du projet. Notre IA repose sur 
             <strong>la nature</strong> et plus particulièrement la dérivation génétique. 
           </p>
           <p>
-            Le fonctionnement repose sur 3 étapes précises répétés un nombre non-défini de fois.
+            Le fonctionnement repose sur 3 étapes précises répétées un nombre non-défini de fois.
           </p>
           <ol>
               <li>Laisser chaque individu évoluer dans son milieu.</li>
-              <li>Evaluer leur expérience dans ce milieu</li>
+              <li>Évaluer leur expérience dans ce milieu</li>
               <li>Reproduction des meilleurs car </li>
           </ol>
           <p>
-            Nous appelerons <strong>génération</strong> l'ensemble des individus appartenant à 
+            Nous appellerons <strong>génération</strong> l'ensemble des individus appartenant à 
             une même boucle.
             En répétant ce processus encore et encore, les générations deviennent de plus en plus 
-            forte car elles gardent les attributs génétiques des meilleurs individus de la 
+            fortes car elles gardent les attributs génétiques des meilleurs individus de la 
             génération précédente.
           </p>
 
-          <h2>Réseau de neuronnes</h2>
+          <h2>Réseau de neurones</h2>
 
           <p>
-            Nous suivons donc ce même principe, avec les réseau de neuronnes où le poids et le biais varient de 
-            manière aléatoire. Les réseaux de neuronnes les plus performants sont <strong>mutés entre eux et dupliqué 
-            avec une petite partie de modification</strong> afin de tendre vers des réseaux de plus en plus performant.
+            Nous suivons donc ce même principe, avec les réseaux de neurones où le poids et le biais varient de 
+            manière aléatoire. Les réseaux de neurones les plus performants sont <strong>mutés entre eux et dupliqués 
+            avec une petite partie de modification</strong> afin de tendre vers des réseaux de plus en plus performants.
           </p>
         </div>
 
         <figure class="media-figure is-small">
           <img src="../assets/img/birdy/schema.png" loading="lazy" />
-          <figcaption>Schéma des paramètres en entré au réseau de neuronnes.</figcaption>
+          <figcaption>Schéma des paramètres en entrée du réseau de neurones.</figcaption>
         </figure>
 
         <div class="prose">
-          <p>Afin qu'il puisse progresser, il a besoin de différents entrées&nbsp;:</p>
+          <p>Afin qu'il puisse progresser, il a besoin de différentes entrées&nbsp;:</p>
           <ol>
             <li>distance verticale du bas</li>
             <li>vitesse verticale</li>
-            <li>ditance verticale par rapport au tuyau du haut</li>
-            <li>ditance verticale par rapport au tuyau du bas</li>
+            <li>distance verticale par rapport au tuyau du haut</li>
+            <li>distance verticale par rapport au tuyau du bas</li>
           </ol>
           <p>
-            Avec ces paramètres, le reseau de neuronnes identifie si à chaque frame il faut qu'il 
+            Avec ces paramètres, le réseau de neurones identifie si à chaque frame il faut qu'il 
             batte des ailes ou non.
           </p>
         </div>
@@ -131,8 +131,8 @@
 
         <div class="prose">
           <p>
-            On peut voir qu'au bout de la 15ème génération, on obtient des résultats satisfaisant avec un agent obtenant plus de 50 de score.
-            Lors de son échec, <strong>1000 nouveaux agents</strong> ayant obtenu les <em>gênes</em> des meilleurs de la généeration précédente.
+            On peut voir qu'au bout de la 15ème génération, on obtient des résultats satisfaisants avec un agent obtenant plus de 50 de score.
+            Lors de son échec, <strong>1000 nouveaux agents</strong> ayant obtenu les <em>gènes</em> des meilleurs de la génération précédente.
           </p>
         </div>
       </section>
@@ -155,14 +155,14 @@
             va aller moins loin alors que les <strong>10 meilleurs agents sont gardés de manière identique d'une génération à l'autre</strong>.
           </p>
           <p>
-            Cette baisse de performance vient du facteur aléatoire des tuyaux. Un agent peut être très performant sur une partie et échoué dans un 
-            enchainement précis de plusieurs hauteurs cibles. L'aléatoire a donc une place importante dans ce mode d'apprentissage.
+            Cette baisse de performance vient du facteur aléatoire des tuyaux. Un agent peut être très performant sur une partie et échouer dans un 
+            enchaînement précis de plusieurs hauteurs cibles. L'aléatoire a donc une place importante dans ce mode d'apprentissage.
           </p>
           <p>
-            Enfin, la dernière génération visible <em>(9)</em> va atteindre plus de 50 score. 
+            Enfin, la dernière génération visible <em>(9)</em> va atteindre plus de 50 de score. 
             L'aléatoire nous a été très favorable au départ mais la courbe de progression était 
             plutôt lente dans le cas démontré. Vous pouvez voir dans la <strong>Galerie</strong>, 
-            un score de 327 pour une 5 ème génération.
+            un score de 327 pour une 5ème génération.
           </p>
         </div>
       </section>
@@ -175,11 +175,11 @@
         <div class="media-gallery">
           <figure class="media-figure">
             <img src="../assets/img/birdy_default.jpg" alt="Birdy — rendu 1" loading="lazy" />
-            <figcaption>Image d'acceuil</figcaption>
+            <figcaption>Image d'accueil</figcaption>
           </figure>
           <figure class="media-figure">
             <img src="../assets/img/birdy/1000_alive.png" alt="Birdy — rendu 2" loading="lazy" />
-            <figcaption>Départ d'entrainement</figcaption>
+            <figcaption>Départ d'entraînement</figcaption>
           </figure>
           <figure class="media-figure">
             <img src="../assets/img/birdy/high.png" alt="Birdy — rendu 2" loading="lazy" />
@@ -195,7 +195,7 @@
         <div class="prose">
           <h2>Ce que j'en retiens</h2>
           <p>
-          J'ai donc appris comment fonctionnait un réseau de neuronnes <em>(biais, weight)</em> et 
+          J'ai donc appris comment fonctionnait un réseau de neurones <em>(biais, weight)</em> et 
           l'algorithme de dérivation génétique que j'apprécie pour son inspiration qui font ce que notre 
           monde est.
           </p>

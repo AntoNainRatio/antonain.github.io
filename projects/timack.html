@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timack — Antonin Lh</title>
+  <meta name="description" content="Création d'un outil de test de sécurité sur des timing attacks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html#top" class="brand">antonin<span class="accent">.</span>lh</a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">À propos</a></li>
+        <li><a href="../index.html#projects">Projets</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <div class="project-hero-bg" data-parallax style="background-image: url('../assets/img/timack/info-leak.png');"></div>
+      <div class="project-hero-overlay"></div>
+      <div class="project-hero-content container">
+        <a href="../index.html#projects" class="back-link">← Retour aux projets</a>
+        <h1 class="project-hero-title">Timack</h1>
+        <p class="project-hero-tagline">
+        Création d'un outil de sécurité sur les timing attacks. Les timing attacks sont des attaques qui permettent de récupérer
+        des informations grâce au temps de réponse. Cela peut être très révélateur dans certains scénarios, notamment sur des pages de connexion.
+        </p>
+        <div class="project-tags" id="project-tags" data-project="Timack"></div>
+      </div>
+    </section>
+
+    <article class="project-article container">
+
+      <section class="project-block reveal">
+        <div class="prose">
+          <h2>Contexte</h2>
+
+          <p>
+            Après avoir demandé à Claude Code de tester la sécurité de mon app web <a href="https://kultero.cloud" target="_blank" rel="noopener">"Kultero"</a>, il a remonté qu'il y avait de la fuite 
+            d'informations sur les endpoints de connexion et d'oubli de mot de passe.
+          </p>
+
+          <p>
+            J'ai donc creusé et j'ai trouvé ce dont il était question : une timing attack.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-block reveal">
+        <div class="prose">
+          <h2>Timing attack</h2>
+          <p>
+            Ce type d'attaque permet de faire fuiter des informations avec le temps d'exécution du code. Un bout de code va être beaucoup plus parlant.
+          </p>
+        </div>
+        <figure class="media-figure is-small">
+          <img src="../assets/img/timack/code.png" alt="Code Python vulnérable à une timing attack" loading="lazy" />
+        </figure>
+        <div class="prose">
+          <p>
+            Nous voyons sur ce bout de code que le nom d'utilisateur est vérifié et renvoie "False" s'il n'est pas bon (toto).
+          </p>
+          <p>
+            Souhaitant produire un code qui répond à sa fonction le plus rapidement possible, on en oublie donc la sécurité.
+            L'erreur ici est qu'avec un mauvais nom d'utilisateur, on ne vérifie pas le mot de passe.
+          </p>
+          <p>
+            On aura donc un temps d'exécution différent selon que l'utilisateur est bon ou non. Bien que cette différence soit potentiellement
+            invisible pour un humain, elle est bel et bien visible pour une machine.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-block reveal">
+        <div class="prose">
+          <h2>Création de Timack</h2>
+
+          <p>
+            Il existe des outils open-source pour tester ce type d'attaque mais je n'étais pas satisfait du fonctionnement de ceux-ci.
+            C'est donc dans cette optique que j'ai décidé de créer Timack.
+          </p>
+
+          <p>
+            J'ai choisi le <strong>Go</strong> car c'est un langage que je ne connaissais pas. J'ai utilisé Claude Code pour mettre en place l'outil.
+            Pour l'utilisation, je me suis inspiré d'outils de fuzzing tels que ffuf, ainsi que de cURL. Cela permet une bonne prise en main pour les personnes à l'aise avec
+            ces outils.
+          </p>
+
+          <h2>Exemple d'utilisation</h2>
+          <p>
+            Je l'ai donc utilisé sur ma web app qui présentait ce type de faille. Voici les résultats obtenus :
+          </p>
+        </div>
+        <figure class="media-figure">
+          <img src="../assets/img/timack/info-leak.png" alt="Résultats de Timack montrant une fuite d'information" loading="lazy" />
+        </figure>
+        <div class="prose">
+          <p>
+            On a donc bien l'utilisateur avec le login "toto@toto.com" qui a une moyenne beaucoup plus importante que les autres.
+            Notre cas permet donc à un attaquant de récupérer de l'information sur des utilisateurs.
+          </p>
+
+          <h2>Remédiation</h2>
+
+          <p>
+            La solution la plus robuste est de faire en sorte que, peu importe le scénario, le chemin d'exécution soit le même.
+            Dans notre exemple Python précédent, il faudrait que la fonction "decrypt" soit appelée même si le login n'est pas bon.
+          </p>
+        </div>
+        <figure class="media-figure is-small">
+          <img src="../assets/img/timack/code_fix.png" alt="Code Python corrigé" loading="lazy" />
+        </figure>
+
+        <div class="prose">
+          <p>
+            Après avoir corrigé mon application web, on peut relancer Timack.
+          </p>
+        </div>
+        <figure class="media-figure">
+          <img src="../assets/img/timack/fixed.png" alt="Résultats de Timack après correction" loading="lazy" />
+        </figure>
+
+        <div class="prose">
+          <p>
+            On obtient bien un temps d'exécution moyen similaire pour toutes les tentatives, et "toto@toto.com" ne sort plus du lot.
+            On a perdu du temps d'exécution, mais les informations des utilisateurs sont mieux protégées.
+          </p>
+        </div>
+        
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span>  -  antonin.lh  -  Hébergé sur GitHub Pages.</p>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/project.js"></script>
+</body>

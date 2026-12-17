@@ -43,6 +43,13 @@ const PROJECTS = [
     tags: ["Java", "PostgreSQL", "Docker", "CI/CD", "Observabilité", "Securité"],
     image: "assets/img/kultero_default.png",
     page: "projects/kultero.html",
+  },
+  {
+    title: "Timack",
+    description: "Création d'un outil de test de sécurité sur des timing attacks.",
+    tags: ["Go", "Sécurité", "tool"],
+    image: "assets/img/timack/info-leak.png",
+    page: "projects/timack.html"
   }
 ];
 
